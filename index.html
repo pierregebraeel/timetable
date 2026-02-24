@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3 Times Table Magic Adventure</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700&family=Comic+Neue:wght@400;700&display=swap"
+        rel="stylesheet">
+    <!-- Lucide Icons for clean SVGs -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Canvas Confetti for celebrations -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+
+<body>
+    <div class="game-container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <h1 class="game-title">3 Times Table Magic Adventure!</h1>
+            <div class="character-container">
+                <div class="rabbit pulse">
+                    <div class="wizard-hat"></div>
+                    <div class="hat-brim"></div>
+                    <div class="ear-l rabbit-ears-inner"></div>
+                    <div class="ear-r rabbit-ears-inner"></div>
+                    <div class="rabbit-face">
+                        <div class="eye l"></div>
+                        <div class="eye r"></div>
+                        <div class="nose"></div>
+                    </div>
+                </div>
+                <div class="blob-monster float" style="animation-delay: 0.5s;">
+                    <div class="eye l"></div>
+                    <div class="eye r"></div>
+                    <div class="mouth"></div>
+                </div>
+                <div class="three-clops pulse" style="animation-delay: 1s;">
+                    <div class="eye-tube">
+                        <div class="eye big"></div>
+                    </div>
+                    <div class="antennas">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+            </div>
+            <p class="welcome-text">Join the Mathemagician Rabbit on a quest to master the 3 times table!</p>
+            <button id="start-btn" class="main-button">Start Adventure!</button>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <div class="stat-box">
+                    <span class="stat-label">Points:</span>
+                    <span id="score-display">0</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Stars:</span>
+                    <span id="stars-display"></span>
+                </div>
+            </div>
+
+            <div class="question-container">
+                <div class="question-card">
+                    <span id="factor1">3</span> x <span id="factor2">?</span> = <span id="question-mark">?</span>
+                </div>
+            </div>
+
+            <div class="options-grid" id="options-container">
+                <!-- Buttons will be generated here -->
+            </div>
+
+            <div id="feedback-message" class="feedback"></div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="screen">
+            <h2 class="result-title">Amazing Adventure Complete!</h2>
+            <div class="final-stats">
+                <div class="final-stat-item">
+                    <span class="final-stat-label">Total Points</span>
+                    <span id="final-score" class="final-stat-val">0</span>
+                </div>
+                <div class="final-stat-item">
+                    <span class="final-stat-label">Stars Earned</span>
+                    <div id="final-stars" class="stars-val"></div>
+                </div>
+            </div>
+            <button id="restart-btn" class="main-button">Play Again!</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

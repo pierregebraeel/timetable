@@ -1,0 +1,569 @@
+:root {
+    --primary: #FF00FF;
+    /* Neon Magenta */
+    --primary-color: #FF00FF;
+    --secondary: #00D2FF;
+    /* Electric Blue */
+    --secondary-color: #00D2FF;
+    --accent-color: #FFD300;
+    /* Cyber Yellow */
+    --cta: #FFD300;
+    --background: #0F172A;
+    /* Deep Dark Space */
+    --text: #FFFFFF;
+    --card-bg: rgba(255, 255, 255, 0.1);
+    --shadow-outer: 0 0 30px rgba(255, 0, 255, 0.4);
+    --shadow-inner: inset 2px 2px 10px rgba(255, 255, 255, 0.2);
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Comic Neue', cursive;
+    background-color: var(--background);
+    background-image:
+        radial-gradient(at 0% 0%, hsla(253, 16%, 7%, 1) 0, transparent 50%),
+        radial-gradient(at 50% 0%, hsla(225, 39%, 30%, 1) 0, transparent 50%),
+        radial-gradient(at 100% 0%, hsla(339, 49%, 30%, 1) 0, transparent 50%);
+    background: radial-gradient(circle at center, #1E293B 0%, #0F172A 100%);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.game-container {
+    width: 90%;
+    max-width: 600px;
+    height: 85vh;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    border-radius: 40px;
+    box-shadow: var(--shadow-outer), var(--shadow-inner);
+    padding: 2.5rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 3px solid var(--primary);
+    box-shadow: 0 0 20px rgba(255, 0, 255, 0.4), var(--shadow-outer), var(--shadow-inner);
+}
+
+.screen {
+    display: none;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.screen.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.game-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: 3rem;
+    color: var(--primary);
+    text-align: center;
+    margin-bottom: 2rem;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.character-container {
+    width: 200px;
+    height: 200px;
+    margin-bottom: 1.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.rabbit {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    background: #fff;
+    border-radius: 50% 50% 40% 40%;
+    box-shadow: inset -5px -5px 0 rgba(0, 0, 0, 0.05);
+}
+
+.rabbit::before,
+.rabbit::after {
+    content: '';
+    position: absolute;
+    top: -60px;
+    width: 30px;
+    height: 80px;
+    background: #fff;
+    border-radius: 50% 50% 0 0;
+    z-index: -1;
+}
+
+.rabbit::before {
+    left: 20px;
+    transform: rotate(-10deg);
+}
+
+.rabbit::after {
+    right: 20px;
+    transform: rotate(10deg);
+}
+
+.rabbit-ears-inner {
+    position: absolute;
+    top: -50px;
+    width: 15px;
+    height: 50px;
+    background: #ffc0cb;
+    border-radius: 50% 50% 0 0;
+}
+
+.ear-l {
+    left: 27px;
+    transform: rotate(-10deg);
+}
+
+.ear-r {
+    right: 27px;
+    transform: rotate(10deg);
+}
+
+.rabbit-face {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.eye {
+    position: absolute;
+    top: 40px;
+    width: 12px;
+    height: 12px;
+    background: #333;
+    border-radius: 50%;
+    animation: blink 4s infinite;
+}
+
+.eye.l {
+    left: 30px;
+}
+
+.eye.r {
+    right: 30px;
+}
+
+@keyframes blink {
+
+    0%,
+    90%,
+    100% {
+        transform: scaleY(1);
+    }
+
+    95% {
+        transform: scaleY(0.1);
+    }
+}
+
+.nose {
+    position: absolute;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 8px;
+    background: #ff8fa3;
+    border-radius: 50%;
+}
+
+.wizard-hat {
+    position: absolute;
+    top: -90px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 40px solid transparent;
+    border-right: 40px solid transparent;
+    border-bottom: 70px solid #6c5ce7;
+    z-index: 2;
+}
+
+.wizard-hat::after {
+    content: '✨';
+    position: absolute;
+    top: 20px;
+    left: -10px;
+    font-size: 20px;
+    color: var(--accent-color);
+}
+
+.hat-brim {
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 15px;
+    background: #4834d4;
+    border-radius: 20px;
+    z-index: 3;
+}
+
+.pulse {
+    animation: pulse 2s infinite ease-in-out;
+}
+
+.blob-monster {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    background: #00FFCC;
+    border-radius: 50% 50% 30% 70% / 50% 60% 40% 50%;
+    box-shadow: 0 10px 20px rgba(0, 255, 204, 0.4);
+    margin-left: 20px;
+}
+
+.blob-monster .eye {
+    top: 25px;
+    width: 8px;
+    height: 8px;
+    background: #000;
+}
+
+.blob-monster .eye.l {
+    left: 20px;
+}
+
+.blob-monster .eye.r {
+    right: 20px;
+}
+
+.blob-monster .mouth {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 10px;
+    border-bottom: 3px solid #000;
+    border-radius: 50%;
+}
+
+.float {
+    animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-15px) rotate(5deg);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.rainbow-flash {
+    animation: rainbowFlash 0.5s infinite;
+}
+
+@keyframes rainbowFlash {
+    0% {
+        filter: hue-rotate(0deg);
+        transform: scale(1.1);
+    }
+
+    50% {
+        filter: hue-rotate(180deg);
+        transform: scale(1.2);
+    }
+
+    100% {
+        filter: hue-rotate(360deg);
+        transform: scale(1.1);
+    }
+}
+
+.welcome-text {
+    font-size: 1.2rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    font-weight: 700;
+}
+
+.main-button {
+    background: var(--cta);
+    color: white;
+    border: none;
+    padding: 1.2rem 3rem;
+    font-size: 1.8rem;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 700;
+    box-shadow: 5px 5px 15px rgba(249, 115, 22, 0.3), inset 2px 2px 5px rgba(255, 255, 255, 0.4);
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    font-family: 'Baloo 2', cursive;
+}
+
+.main-button:hover {
+    transform: scale(1.05);
+    background: #ff8533;
+}
+
+.main-button:active {
+    transform: scale(0.95);
+}
+
+/* Game Screen Styles */
+.game-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+}
+
+.stat-box {
+    background: white;
+    padding: 0.5rem 1.5rem;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.stat-label {
+    font-weight: 700;
+    color: var(--secondary-color);
+}
+
+#score-display {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+#stars-display {
+    color: var(--accent-color);
+    font-size: 1.5rem;
+}
+
+.question-container {
+    margin-bottom: 2rem;
+}
+
+.question-card {
+    background: var(--cta);
+    padding: 2.5rem 5rem;
+    border-radius: 40px;
+    font-size: 4rem;
+    font-weight: 800;
+    box-shadow: 0 15px 0 #C9A600, 0 20px 40px rgba(0, 0, 0, 0.3);
+    color: #000;
+    animation: bounce 1s infinite ease-in-out;
+}
+
+.shake-container {
+    animation: shakeContainer 0.5s ease-in-out;
+}
+
+@keyframes shakeContainer {
+
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(-2deg);
+    }
+
+    50% {
+        transform: rotate(2deg);
+    }
+
+    75% {
+        transform: rotate(-1deg);
+    }
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    width: 100%;
+}
+
+.option-btn {
+    background: white;
+    border: 4px solid var(--secondary);
+    padding: 1rem;
+    font-size: 2rem;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: all 0.2s;
+    color: var(--secondary);
+    box-shadow: 4px 4px 0px var(--secondary);
+}
+
+.option-btn:hover {
+    background: var(--secondary);
+    color: white;
+    transform: translateY(-4px);
+    box-shadow: 6px 6px 0px #6366f1;
+}
+
+.option-btn:active {
+    transform: translateY(2px);
+    box-shadow: 2px 2px 0px #6366f1;
+}
+
+.option-btn.correct-choice {
+    background: #2ecc71 !important;
+    color: white !important;
+    border-color: #27ae60 !important;
+    box-shadow: 0 4px 0 #27ae60 !important;
+}
+
+.option-btn.incorrect-choice {
+    background: #e74c3c !important;
+    color: white !important;
+    border-color: #c0392b !important;
+    box-shadow: 0 4px 0 #c0392b !important;
+    opacity: 0.7;
+}
+
+.option-btn:disabled {
+    cursor: not-allowed;
+}
+
+.star-icon {
+    width: 24px;
+    height: 24px;
+    fill: #FFD700;
+    color: #FFD700;
+    margin: 0 2px;
+}
+
+.feedback {
+    margin-top: 1.5rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    height: 2rem;
+}
+
+.correct {
+    color: #2ecc71;
+    animation: bounce 0.5s ease;
+}
+
+.incorrect {
+    color: #e74c3c;
+    animation: shake 0.5s ease;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-10px);
+    }
+
+    75% {
+        transform: translateX(10px);
+    }
+}
+
+/* Results Screen */
+.result-title {
+    font-family: 'Pacifico', cursive;
+    font-size: 2rem;
+    color: var(--secondary-color);
+    margin-bottom: 2rem;
+}
+
+.final-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.final-stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.final-stat-label {
+    font-weight: 700;
+    color: #888;
+}
+
+.final-stat-val {
+    font-size: 3rem;
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.stars-val {
+    font-size: 2.5rem;
+    color: var(--accent-color);
+}
